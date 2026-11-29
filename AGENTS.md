@@ -1,0 +1,1 @@
+- Read shared participant-visible timer values through a narrowly scoped authenticated database function; keep full competition_settings access admin-only to limit exposed data.

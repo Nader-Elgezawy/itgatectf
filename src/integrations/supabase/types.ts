@@ -386,6 +386,13 @@ export type Database = {
       }
     }
     Functions: {
+      get_competition_timer_status: {
+        Args: never
+        Returns: {
+          end_time: string
+          is_active: boolean
+        }[]
+      }
       get_leaderboard: {
         Args: never
         Returns: {

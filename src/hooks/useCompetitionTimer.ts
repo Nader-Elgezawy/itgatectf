@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
 interface CompetitionSettings {
-  id: string;
   end_time: string | null;
   is_active: boolean;
 }
@@ -21,17 +20,33 @@ export function useCompetitionTimer(): TimerState {
   const [isExpired, setIsExpired] = useState(false);
 
   useEffect(() => {
-    fetchSettings();
+    let isMounted = true;
 
-    const channel = supabase
-      .channel('competition-timer')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'competition_settings' }, () => {
-        fetchSettings();
-      })
-      .subscribe();
+    const fetchSettings = async () => {
+      try {
+        const { data, error } = await supabase.rpc('get_competition_timer_status');
+        if (!error && isMounted) {
+          setSettings(data?.[0] ?? null);
+        }
+      } catch {
+        // Keep the last valid timer status if the network is temporarily unavailable.
+      } finally {
+        if (isMounted) setIsLoading(false);
+      }
+    };
+
+    void fetchSettings();
+
+    const refreshInterval = window.setInterval(() => {
+      if (!document.hidden) void fetchSettings();
+    }, 30000);
+    const refreshOnFocus = () => void fetchSettings();
+    window.addEventListener('focus', refreshOnFocus);
 
     return () => {
-      supabase.removeChannel(channel);
+      isMounted = false;
+      window.clearInterval(refreshInterval);
+      window.removeEventListener('focus', refreshOnFocus);
     };
   }, []);
 
@@ -43,7 +58,7 @@ export function useCompetitionTimer(): TimerState {
     }
 
     const calculateTimeLeft = () => {
-      const endTime = new Date(settings.end_time!).getTime();
+      const endTime = new Date(settings.end_time).getTime();
       const now = Date.now();
       const diff = endTime - now;
 
@@ -66,19 +81,6 @@ export function useCompetitionTimer(): TimerState {
     const interval = setInterval(calculateTimeLeft, 1000);
     return () => clearInterval(interval);
   }, [settings]);
-
-  const fetchSettings = async () => {
-    const { data } = await supabase
-      .from('competition_settings')
-      .select('*')
-      .limit(1)
-      .maybeSingle();
-
-    if (data) {
-      setSettings(data);
-    }
-    setIsLoading(false);
-  };
 
   return { settings, isLoading, isExpired, timeLeft };
 }

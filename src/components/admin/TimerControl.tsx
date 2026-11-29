@@ -23,6 +23,7 @@ export function TimerControl() {
     const { data } = await supabase
       .from('competition_settings')
       .select('*')
+      .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle();
 
