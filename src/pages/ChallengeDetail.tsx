@@ -41,6 +41,7 @@ export default function ChallengeDetail() {
   const [isSolved, setIsSolved] = useState(false);
   const [flag, setFlag] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [recentAttempts, setRecentAttempts] = useState(0);
 
@@ -96,6 +97,27 @@ export default function ChallengeDetail() {
       .gte('submitted_at', oneMinuteAgo);
 
     setRecentAttempts(count || 0);
+  };
+
+  const handleFileDownload = async () => {
+    if (!challenge) return;
+
+    setIsDownloading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke<{ signedUrl?: string }>(
+        'challenge-file-url',
+        { body: { challengeId: challenge.id } },
+      );
+
+      if (error || !data?.signedUrl) {
+        throw new Error('Unable to prepare the task file.');
+      }
+
+      window.location.assign(data.signedUrl);
+    } catch {
+      toast.error('Unable to prepare the task file. Please try again.');
+      setIsDownloading(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -239,12 +261,20 @@ export default function ChallengeDetail() {
                   <p className="font-mono text-sm text-muted-foreground">Task File</p>
                   <p className="font-mono">{challenge.file_name || 'challenge-file'}</p>
                 </div>
-                <a href={challenge.file_url} target="_blank" rel="noopener noreferrer">
-                  <Button variant="secondary" className="font-mono">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="font-mono"
+                  onClick={handleFileDownload}
+                  disabled={isDownloading}
+                >
+                  {isDownloading ? (
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  ) : (
                     <Download className="h-4 w-4 mr-2" />
-                    Download
-                  </Button>
-                </a>
+                  )}
+                  {isDownloading ? 'Preparing...' : 'Download'}
+                </Button>
               </div>
             )}
 

@@ -114,11 +114,7 @@ export function ChallengesManager() {
           throw new Error('Failed to upload file');
         }
 
-        const { data: { publicUrl } } = supabase.storage
-          .from('challenge-files')
-          .getPublicUrl(filePath);
-
-        fileUrl = publicUrl;
+        fileUrl = filePath;
         fileName = file.name;
       }
 

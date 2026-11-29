@@ -1,1 +1,3 @@
 - Read shared participant-visible timer values through a narrowly scoped authenticated database function; keep full competition_settings access admin-only to limit exposed data.
+- Only server-side flag validation and admins may create submissions, so clients cannot award themselves points.
+- Challenge files are served through authenticated, short-lived links; participants may access files for active challenges.

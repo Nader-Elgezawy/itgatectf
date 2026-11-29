@@ -8,6 +8,13 @@
       "when": 1795976340447,
       "tag": "0000_secure_competition_timer_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795977484472,
+      "tag": "0001_secure_submission_and_file_access",
+      "breakpoints": true
     }
   ]
 }
