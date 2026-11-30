@@ -1,6 +1,5 @@
-# Security findings
+# Roadmap
 
-- [x] Enable leaked-password checks and close public sign-up.
-- [x] Limit competition settings table access; serve only timer status to signed-in teams.
-- [x] Block direct client submissions from awarding points or changing rankings.
-- [x] Restrict challenge files to authenticated, short-lived downloads.
+- [ ] Add admin choice for creating a three-player shared team account or an individual player account.
+- [ ] Add validated CSV import for both account types and show generated credentials once.
+- [ ] Verify manual creation, CSV creation, participant listing, and account deletion.
