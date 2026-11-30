@@ -240,6 +240,7 @@ export type Database = {
           auth_user_id: string | null
           created_at: string
           id: string
+          participant_type: string
           player1_name: string | null
           player2_name: string | null
           player3_name: string | null
@@ -252,6 +253,7 @@ export type Database = {
           auth_user_id?: string | null
           created_at?: string
           id?: string
+          participant_type?: string
           player1_name?: string | null
           player2_name?: string | null
           player3_name?: string | null
@@ -264,6 +266,7 @@ export type Database = {
           auth_user_id?: string | null
           created_at?: string
           id?: string
+          participant_type?: string
           player1_name?: string | null
           player2_name?: string | null
           player3_name?: string | null
