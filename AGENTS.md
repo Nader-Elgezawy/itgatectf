@@ -1,3 +1,4 @@
 - Read shared participant-visible timer values through a narrowly scoped authenticated database function; keep full competition_settings access admin-only to limit exposed data.
 - Only server-side flag validation and admins may create submissions, so clients cannot award themselves points.
 - Challenge files are served through authenticated, short-lived links; participants may access files for active challenges.
+- Keep Apache SPA fallback rules in `public/.htaccess` so Hostinger can serve client-side routes; the application backend remains on Lovable Cloud unless explicitly migrated.
